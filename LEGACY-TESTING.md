@@ -30,6 +30,22 @@ The server operator reports **9/9 standalone smoke checks PASS** for MiraCore on
 
 **Status: standalone smoke test passed (user-reported)**. Not yet tested: live LuckPerms/EssentialsX integrations, complete repair edge cases, reward delivery/claim redemption, maintenance transitions, all service APIs used by other Mira plugins, and full multi-plugin regression. No server log or automated test transcript was attached to this report.
 
+## MiraFactions gameplay report — user-tested 29 November 2026
+
+The server operator reports **9/9 gameplay smoke checks PASS** on Paper 1.18.2:
+
+1. `/f create` creates a faction.
+2. `/f invite` and `/f join` work.
+3. `/f claim` and `/f unclaim` work.
+4. Claim protection blocks unauthorized building.
+5. `/f money` and faction bank transactions work with the configured Vault economy.
+6. `/f home` and faction warps work.
+7. SafeZone and WarZone protections work.
+8. `/f top` displays faction rankings.
+9. Faction data persists across a restart.
+
+**Status: core gameplay smoke test passed (user-reported).** Advanced raiding/TNT mechanics, faction roles/permission boundaries, shields/upgrades, FTop valuation under load, anti-exploit tests, and integrations with MiraFly, MiraSpawners, MiraShop, other suite plugins have not yet been validated. No console logs or automated test transcripts were supplied with this report.
+
 ## Acceptance gates
 
 1. Java 17 build and tests pass: `gradle clean test build` against `1.18.2-R0.1-SNAPSHOT`.
@@ -61,7 +77,7 @@ The server operator reports **9/9 standalone smoke checks PASS** for MiraCore on
 | [Mira-Homes](https://github.com/FiveSOCE/Mira-Homes/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
 | [Mira-Withdraw](https://github.com/FiveSOCE/Mira-Withdraw/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
 | [Mira-Pinata](https://github.com/FiveSOCE/Mira-Pinata/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
-| [Mira-Factions](https://github.com/FiveSOCE/Mira-Factions/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Factions](https://github.com/FiveSOCE/Mira-Factions/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | **Core gameplay smoke test PASS (9/9 user-reported checks)**; advanced features and integrations pending |
 | [Mira-Bounties](https://github.com/FiveSOCE/Mira-Bounties/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
 | [Mira-Events](https://github.com/FiveSOCE/Mira-Events/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
 | [Mira-Boosters](https://github.com/FiveSOCE/Mira-Boosters/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |

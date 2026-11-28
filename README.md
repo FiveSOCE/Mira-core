@@ -9,24 +9,14 @@ MiraCore is the shared infrastructure and server-presentation foundation for the
 | **Paper 1.18.2** | 17 | `MiraCore_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-core/releases/download/dev-1.18.2/MiraCore_1.18.2.jar) |
 | **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | `MiraCore_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-core/releases/download/compat-modern-1.21.11-26.2/MiraCore_1.21.11-26.2.jar) |
 
-Select only one JAR matching the server version. Published builds require in-game validation for full feature compatibility.
+
+**Build status:** Download links above identify published version-specific artifacts where available. Where only GitHub Actions or Releases is listed, a direct version-specific JAR has not been verified. Compilation does not establish in-game compatibility; intermediate versions 1.19–1.21.10 are not verified unless specifically documented.
+
+**Installation:** Back up the plugin's data directory, remove older copies of this plugin and install only the JAR matching your server version. Never install both builds together.
 
 [Legacy source](https://github.com/FiveSOCE/Mira-core/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-core) · [All releases](https://github.com/FiveSOCE/Mira-core/releases)
 
-## Download the correct server version
-
-| Server target | Java | JAR | Build |
-| --- | --- | --- | --- |
-| **Paper 1.18.2** | Java 17 | `MiraCore_1.18.2.jar` | [Legacy downloads](https://github.com/FiveSOCE/Mira-core/releases/tag/dev-1.18.2) |
-| **Paper 1.21.11–26.2** | Java 21 baseline; server may require Java 25 | `MiraCore_1.21.11-26.2.jar` | [Modern downloads](https://github.com/FiveSOCE/Mira-core/releases/tag/compat-modern-1.21.11-26.2) |
-
-**Important:** The modern binary currently targets Paper 1.21.11 as its lowest compiled API, with a 26.2 compile check. **Paper 1.19–1.21.10 are not yet certified.** The legacy build is compiled for Java 17 / Paper 1.18.2. Compilation is not equivalent to full runtime feature-parity testing.
-
-Install **one** MiraCore JAR in `plugins/`, not both. Remove older MiraCore JARs before restarting. Back up `plugins/MiraCore/` before changing versions.
-
-[Legacy source](https://github.com/FiveSOCE/Mira-core/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-core/tree/main) · [All releases](https://github.com/FiveSOCE/Mira-core/releases)
-
-## Dependencies and integrations
+## Dependencies and installation
 
 - **Required:** Paper matching the chosen version; correct Java runtime.
 - **Required Mira plugins:** None. MiraCore is the shared foundation; it does not require another Mira plugin.
@@ -216,4 +206,3 @@ Useful commands:
 | `/fix all` | configured repair permission | Repairs eligible damaged items with cooldown/cost enforcement. |
 
 Alias: `/mcore`
-

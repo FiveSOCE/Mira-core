@@ -2,6 +2,17 @@
 
 MiraCore is the shared infrastructure and server-presentation foundation for the **Mira Minecraft plugin ecosystem**. It provides messaging, registered service APIs, player profiles, cooldowns, audit logs, diagnostics, maintenance, rewards, starter kits/guides, join-message ownership, paid repairs and an optional EssentialsX presentation bridge.
 
+## Downloads and compatibility
+
+| Server target | Java | Final JAR name | Download |
+| --- | --- | --- | --- |
+| **Paper 1.18.2** | 17 | `MiraCore-0.6.1-1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-core/releases/download/dev-1.18.2/MiraCore-0.6.1-1.18.2.jar) |
+| **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | `MiraCore_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-core/releases/download/compat-modern-1.21.11-26.2/MiraCore_1.21.11-26.2.jar) |
+
+Select only one JAR matching the server version. Published builds require in-game validation for full feature compatibility.
+
+[Legacy source](https://github.com/FiveSOCE/Mira-core/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-core) · [All releases](https://github.com/FiveSOCE/Mira-core/releases)
+
 ## Download the correct server version
 
 | Server target | Java | JAR | Build |
@@ -206,14 +217,3 @@ Useful commands:
 
 Alias: `/mcore`
 
-## Building
-
-```bash
-gradle clean build
-```
-
-The output JAR is created in `build/libs/`.
-
----
-
-MiraCore is intended to be the common foundation for the wider **Mira Suite**. Individual Mira modules should consume Core services where appropriate instead of creating competing global systems.

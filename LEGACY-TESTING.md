@@ -14,6 +14,22 @@ Other confirmed retained artifacts include MiraCore and MiraNPC. Successful work
 
 **Next gate: full runtime integration testing on Paper 1.18.2 with Java 17.** No plugin is represented as runtime-certified here without in-server smoke-test evidence.
 
+## MiraCore standalone runtime report — user-tested 29 November 2026
+
+The server operator reports **9/9 standalone smoke checks PASS** for MiraCore on Paper 1.18.2:
+
+1. Server starts without errors/missing dependencies.
+2. Plugin appears green in `/plugins`.
+3. `/miracore status` shows services.
+4. `/miracore test` passes built-in diagnostics.
+5. `/guides` GUI opens.
+6. `/rewards` GUI opens.
+7. `/fix hand` and `/fix all` enforce permissions and prices.
+8. Only one public join message appears.
+9. Player data and configuration persist across a restart.
+
+**Status: standalone smoke test passed (user-reported)**. Not yet tested: live LuckPerms/EssentialsX integrations, complete repair edge cases, reward delivery/claim redemption, maintenance transitions, all service APIs used by other Mira plugins, and full multi-plugin regression. No server log or automated test transcript was attached to this report.
+
 ## Acceptance gates
 
 1. Java 17 build and tests pass: `gradle clean test build` against `1.18.2-R0.1-SNAPSHOT`.
@@ -27,7 +43,7 @@ Other confirmed retained artifacts include MiraCore and MiraNPC. Successful work
 
 | Repository | Source migration | Successful build / artifact | Runtime smoke test |
 | --- | --- | --- | --- |
-| [Mira-core](https://github.com/FiveSOCE/Mira-core/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-core](https://github.com/FiveSOCE/Mira-core/tree/compat/1.18.2) | CI passed | Retained CI artifact confirmed | **Standalone smoke test PASS (9/9 user-reported checks)**; optional integrations and cross-plugin tests pending |
 | [Mira-Enchants](https://github.com/FiveSOCE/Mira-Enchants/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
 | [Mira-Spawners](https://github.com/FiveSOCE/Mira-Spawners/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
 | [Mira-Crates](https://github.com/FiveSOCE/Mira-Crates/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |

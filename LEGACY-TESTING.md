@@ -8,7 +8,7 @@ This register separates **migration configuration**, **verified build output**, 
 
 - **MiraOutposts:** fixed WorldEdit 7.2 vector accessors and Adventure component-list typing; [CI passed](https://github.com/FiveSOCE/Mira-Outposts/actions/runs/46162445807), build artifact retained.
 - **MiraAirdrops:** corrected WorldEdit accessors, Java 17 list use and MiraFactions legacy dependency; [CI passed](https://github.com/FiveSOCE/Mira-Airdrops/actions/runs/46162457397), build artifact retained.
-- **MiraPinata:** its standalone legacy workflow [passed](https://github.com/FiveSOCE/Mira-Pinata/actions/runs/46021972701) and artifact was confirmed. Another verification workflow failed from a Maven Central HTTP 429 rate limit, not a compiler error; rerun requested.
+- **MiraPinata:** its standalone legacy workflow [passed](https://github.com/FiveSOCE/Mira-Pinata/actions/runs/46021972701) and artifact was confirmed. A separate verification run initially hit Maven Central HTTP 429 rate limiting, but its [rerun passed](https://github.com/FiveSOCE/Mira-Pinata/actions/runs/46021972676).
 
 Other confirmed retained artifacts include MiraCore and MiraNPC. Successful workflows can expose downloadable run artifacts, but artifact expiration and release publication are separate from build success.
 

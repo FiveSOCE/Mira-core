@@ -4,15 +4,15 @@ This register separates **migration configuration**, **verified build output**, 
 
 ## CI audit — 29 November 2026 (AEST)
 
-The GitHub Actions branch history was inspected directly. **44 of 47 plugin repositories have a successful Paper 1.18.2 compile/verification workflow**. This is build-level evidence, **not** complete in-game functionality certification or proof every artifact is retained.
+**47 / 47 conventional Java plugin repositories have a successful Paper 1.18.2 build or verification workflow in GitHub Actions.** This confirms that all repositories have at least one successful legacy build, but not that their runtime behaviour has been tested.
 
-- **MiraOutposts:** latest failed workflow indicated WorldEdit 7.2 `BlockVector3` accessor differences and Adventure `List<Component>` invariance. Source fixes pushed; new CI run pending.
-- **MiraAirdrops:** latest failed workflow indicated modern MiraFactions API dependency, Java 21 `removeFirst()`, and WorldEdit vector accessors. Source and dependency fixes pushed; new CI run pending.
-- **MiraPinata:** standalone legacy build succeeded and an artifact was confirmed, but the additional check hit Maven Central HTTP 429; failed jobs were requested for rerun.
+- **MiraOutposts:** fixed WorldEdit 7.2 vector accessors and Adventure component-list typing; [CI passed](https://github.com/FiveSOCE/Mira-Outposts/actions/runs/46162445807), build artifact retained.
+- **MiraAirdrops:** corrected WorldEdit accessors, Java 17 list use and MiraFactions legacy dependency; [CI passed](https://github.com/FiveSOCE/Mira-Airdrops/actions/runs/46162457397), build artifact retained.
+- **MiraPinata:** its standalone legacy workflow [passed](https://github.com/FiveSOCE/Mira-Pinata/actions/runs/46021972701) and artifact was confirmed. Another verification workflow failed from a Maven Central HTTP 429 rate limit, not a compiler error; rerun requested.
 
-Confirmed retained build artifacts include MiraCore, MiraNPC and MiraPinata. Do not mark a plugin runtime-tested without a Paper 1.18.2 server smoke test.
+Other confirmed retained artifacts include MiraCore and MiraNPC. Successful workflows can expose downloadable run artifacts, but artifact expiration and release publication are separate from build success.
 
-[Outposts CI](https://github.com/FiveSOCE/Mira-Outposts/actions) · [Airdrops CI](https://github.com/FiveSOCE/Mira-Airdrops/actions) · [Pinata CI](https://github.com/FiveSOCE/Mira-Pinata/actions)
+**Next gate: full runtime integration testing on Paper 1.18.2 with Java 17.** No plugin is represented as runtime-certified here without in-server smoke-test evidence.
 
 ## Acceptance gates
 
@@ -27,55 +27,55 @@ Confirmed retained build artifacts include MiraCore, MiraNPC and MiraPinata. Do 
 
 | Repository | Source migration | Successful build / artifact | Runtime smoke test |
 | --- | --- | --- | --- |
-| [Mira-core](https://github.com/FiveSOCE/Mira-core/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Enchants](https://github.com/FiveSOCE/Mira-Enchants/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Spawners](https://github.com/FiveSOCE/Mira-Spawners/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Crates](https://github.com/FiveSOCE/Mira-Crates/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Combat](https://github.com/FiveSOCE/Mira-Combat/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Tags](https://github.com/FiveSOCE/Mira-Tags/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Tab](https://github.com/FiveSOCE/Mira-Tab/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Items](https://github.com/FiveSOCE/Mira-Items/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Kits](https://github.com/FiveSOCE/Mira-Kits/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Redeem](https://github.com/FiveSOCE/Mira-Redeem/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Fly](https://github.com/FiveSOCE/Mira-Fly/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-AuctionHouse](https://github.com/FiveSOCE/Mira-AuctionHouse/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-NPC](https://github.com/FiveSOCE/Mira-NPC/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-shop](https://github.com/FiveSOCE/Mira-shop/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Warps](https://github.com/FiveSOCE/Mira-Warps/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Homes](https://github.com/FiveSOCE/Mira-Homes/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Withdraw](https://github.com/FiveSOCE/Mira-Withdraw/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Pinata](https://github.com/FiveSOCE/Mira-Pinata/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Factions](https://github.com/FiveSOCE/Mira-Factions/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Bounties](https://github.com/FiveSOCE/Mira-Bounties/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Events](https://github.com/FiveSOCE/Mira-Events/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Boosters](https://github.com/FiveSOCE/Mira-Boosters/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Seasons](https://github.com/FiveSOCE/Mira-Seasons/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Leaderboards](https://github.com/FiveSOCE/Mira-Leaderboards/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Playtime](https://github.com/FiveSOCE/Mira-Playtime/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Daily](https://github.com/FiveSOCE/Mira-Daily/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Punishments](https://github.com/FiveSOCE/Mira-Punishments/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Staff](https://github.com/FiveSOCE/Mira-Staff/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Reports](https://github.com/FiveSOCE/Mira-Reports/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Cosmetics](https://github.com/FiveSOCE/Mira-Cosmetics/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Backpacks](https://github.com/FiveSOCE/Mira-Backpacks/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Sellwands](https://github.com/FiveSOCE/Mira-Sellwands/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Collectors](https://github.com/FiveSOCE/Mira-Collectors/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Outposts](https://github.com/FiveSOCE/Mira-Outposts/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-RTP](https://github.com/FiveSOCE/Mira-RTP/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Combat-tag](https://github.com/FiveSOCE/Mira-Combat-tag/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Trades](https://github.com/FiveSOCE/Mira-Trades/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Airdrops](https://github.com/FiveSOCE/Mira-Airdrops/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Chatitems](https://github.com/FiveSOCE/Mira-Chatitems/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Duels](https://github.com/FiveSOCE/Mira-Duels/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Jellylegs](https://github.com/FiveSOCE/Mira-Jellylegs/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Chats](https://github.com/FiveSOCE/Mira-Chats/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Gamba](https://github.com/FiveSOCE/Mira-Gamba/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Rename](https://github.com/FiveSOCE/Mira-Rename/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Loaders](https://github.com/FiveSOCE/Mira-Loaders/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-Coinflip](https://github.com/FiveSOCE/Mira-Coinflip/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
-| [Mira-FP](https://github.com/FiveSOCE/Mira-FP/tree/compat/1.18.2) | CI configured | Not yet verified | Not yet tested |
+| [Mira-core](https://github.com/FiveSOCE/Mira-core/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Enchants](https://github.com/FiveSOCE/Mira-Enchants/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Spawners](https://github.com/FiveSOCE/Mira-Spawners/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Crates](https://github.com/FiveSOCE/Mira-Crates/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Combat](https://github.com/FiveSOCE/Mira-Combat/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Tags](https://github.com/FiveSOCE/Mira-Tags/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Tab](https://github.com/FiveSOCE/Mira-Tab/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Items](https://github.com/FiveSOCE/Mira-Items/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Kits](https://github.com/FiveSOCE/Mira-Kits/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Redeem](https://github.com/FiveSOCE/Mira-Redeem/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Fly](https://github.com/FiveSOCE/Mira-Fly/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-AuctionHouse](https://github.com/FiveSOCE/Mira-AuctionHouse/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-NPC](https://github.com/FiveSOCE/Mira-NPC/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-shop](https://github.com/FiveSOCE/Mira-shop/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Warps](https://github.com/FiveSOCE/Mira-Warps/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Homes](https://github.com/FiveSOCE/Mira-Homes/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Withdraw](https://github.com/FiveSOCE/Mira-Withdraw/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Pinata](https://github.com/FiveSOCE/Mira-Pinata/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Factions](https://github.com/FiveSOCE/Mira-Factions/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Bounties](https://github.com/FiveSOCE/Mira-Bounties/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Events](https://github.com/FiveSOCE/Mira-Events/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Boosters](https://github.com/FiveSOCE/Mira-Boosters/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Seasons](https://github.com/FiveSOCE/Mira-Seasons/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Leaderboards](https://github.com/FiveSOCE/Mira-Leaderboards/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Playtime](https://github.com/FiveSOCE/Mira-Playtime/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Daily](https://github.com/FiveSOCE/Mira-Daily/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Punishments](https://github.com/FiveSOCE/Mira-Punishments/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Staff](https://github.com/FiveSOCE/Mira-Staff/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Reports](https://github.com/FiveSOCE/Mira-Reports/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Cosmetics](https://github.com/FiveSOCE/Mira-Cosmetics/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Backpacks](https://github.com/FiveSOCE/Mira-Backpacks/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Sellwands](https://github.com/FiveSOCE/Mira-Sellwands/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Collectors](https://github.com/FiveSOCE/Mira-Collectors/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Outposts](https://github.com/FiveSOCE/Mira-Outposts/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-RTP](https://github.com/FiveSOCE/Mira-RTP/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Combat-tag](https://github.com/FiveSOCE/Mira-Combat-tag/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Trades](https://github.com/FiveSOCE/Mira-Trades/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Airdrops](https://github.com/FiveSOCE/Mira-Airdrops/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Chatitems](https://github.com/FiveSOCE/Mira-Chatitems/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Duels](https://github.com/FiveSOCE/Mira-Duels/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Jellylegs](https://github.com/FiveSOCE/Mira-Jellylegs/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Chats](https://github.com/FiveSOCE/Mira-Chats/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Gamba](https://github.com/FiveSOCE/Mira-Gamba/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Rename](https://github.com/FiveSOCE/Mira-Rename/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Loaders](https://github.com/FiveSOCE/Mira-Loaders/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-Coinflip](https://github.com/FiveSOCE/Mira-Coinflip/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
+| [Mira-FP](https://github.com/FiveSOCE/Mira-FP/tree/compat/1.18.2) | CI passed (historical run) | Not individually checked for retained artifact | Not yet tested |
 
-No successful build or in-server test should be recorded here without checking the actual CI result or server logs.
+All 47 legacy repositories have a successful CI run in their branch history. Individual archive retention and in-server test outcomes require separate verification.
 
 ## Recommended dependency-ordered test batches
 

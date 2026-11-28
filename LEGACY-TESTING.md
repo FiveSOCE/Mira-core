@@ -2,6 +2,18 @@
 
 This register separates **migration configuration**, **verified build output**, and **in-server functional testing**. An existing branch or workflow is not evidence that a JAR is compatible. The modern 1.21.11–26.2 branches are retained separately.
 
+## CI audit — 29 November 2026 (AEST)
+
+The GitHub Actions branch history was inspected directly. **44 of 47 plugin repositories have a successful Paper 1.18.2 compile/verification workflow**. This is build-level evidence, **not** complete in-game functionality certification or proof every artifact is retained.
+
+- **MiraOutposts:** latest failed workflow indicated WorldEdit 7.2 `BlockVector3` accessor differences and Adventure `List<Component>` invariance. Source fixes pushed; new CI run pending.
+- **MiraAirdrops:** latest failed workflow indicated modern MiraFactions API dependency, Java 21 `removeFirst()`, and WorldEdit vector accessors. Source and dependency fixes pushed; new CI run pending.
+- **MiraPinata:** standalone legacy build succeeded and an artifact was confirmed, but the additional check hit Maven Central HTTP 429; failed jobs were requested for rerun.
+
+Confirmed retained build artifacts include MiraCore, MiraNPC and MiraPinata. Do not mark a plugin runtime-tested without a Paper 1.18.2 server smoke test.
+
+[Outposts CI](https://github.com/FiveSOCE/Mira-Outposts/actions) · [Airdrops CI](https://github.com/FiveSOCE/Mira-Airdrops/actions) · [Pinata CI](https://github.com/FiveSOCE/Mira-Pinata/actions)
+
 ## Acceptance gates
 
 1. Java 17 build and tests pass: `gradle clean test build` against `1.18.2-R0.1-SNAPSHOT`.

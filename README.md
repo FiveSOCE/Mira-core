@@ -6,7 +6,7 @@ MiraCore is the shared infrastructure and server-presentation foundation for the
 
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **Paper 1.18.2** | 17 | `MiraCore-0.6.1-1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-core/releases/download/dev-1.18.2/MiraCore-0.6.1-1.18.2.jar) |
+| **Paper 1.18.2** | 17 | `MiraCore_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-core/releases/download/dev-1.18.2/MiraCore_1.18.2.jar) |
 | **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | `MiraCore_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-core/releases/download/compat-modern-1.21.11-26.2/MiraCore_1.21.11-26.2.jar) |
 
 Select only one JAR matching the server version. Published builds require in-game validation for full feature compatibility.

@@ -22,7 +22,7 @@ jobs:
       - name: Verify Paper 1.21.11 compatibility
         run: gradle clean compileJava -PpaperApiVersion=1.21.11-R0.1-SNAPSHOT -PcompileJavaVersion=21 -PbytecodeJavaVersion=21 --stacktrace
 
-  compatibility-26-2:
+  compatibility-26-3:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -33,11 +33,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.1.0'
-      - name: Verify Paper 26.2 compatibility
-        run: gradle clean compileJava -PpaperApiVersion=26.2.build.121-stable -PcompileJavaVersion=25 -PbytecodeJavaVersion=25 --stacktrace
+      - name: Verify Paper 26.3 compatibility
+        run: gradle clean compileJava -PpaperApiVersion=26.3.build.263-stable -PcompileJavaVersion=25 -PbytecodeJavaVersion=25 --stacktrace
 
   build:
-    needs: [compatibility-1-21-11, compatibility-26-2]
+    needs: [compatibility-1-21-11, compatibility-26-3]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -52,16 +52,16 @@ jobs:
         run: gradle clean test build -PpaperApiVersion=1.21.11-R0.1-SNAPSHOT -PcompileJavaVersion=21 -PbytecodeJavaVersion=21 --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: MiraCore_1.21.11-26.2
-          path: build/libs/MiraCore_1.21.11-26.2.jar
+          name: MiraCore_1.21.11-26.3
+          path: build/libs/MiraCore_1.21.11-26.3.jar
           if-no-files-found: error
       - name: Publish release
         if: success() && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view compat-modern-1.21.11-26.2 >/dev/null 2>&1; then
-            gh release upload compat-modern-1.21.11-26.2 build/libs/MiraCore_1.21.11-26.2.jar --clobber
+          if gh release view compat-modern-1.21.11-26.3 >/dev/null 2>&1; then
+            gh release upload compat-modern-1.21.11-26.3 build/libs/MiraCore_1.21.11-26.3.jar --clobber
           else
-            gh release create compat-modern-1.21.11-26.2 build/libs/MiraCore_1.21.11-26.2.jar --target "${{ github.sha }}" --title "MiraCore modern 1.21.11-26.2" --notes "Moves /fix hand and /fix all into MiraCore with paid repairs, permissions and a 5-hour /fix all cooldown. /fix hand costs $15,000; /fix all costs $5,000 per damaged item. Also replaces the /guides click path with tracked menu instances and direct slot mapping so guide selections no longer depend on Bukkit inventory-holder behavior."
+            gh release create compat-modern-1.21.11-26.3 build/libs/MiraCore_1.21.11-26.3.jar --target "${{ github.sha }}" --title "MiraCore modern 1.21.11-26.3" --notes "Moves /fix hand and /fix all into MiraCore with paid repairs, permissions and a 5-hour /fix all cooldown. /fix hand costs $15,000; /fix all costs $5,000 per damaged item. Also replaces the /guides click path with tracked menu instances and direct slot mapping so guide selections no longer depend on Bukkit inventory-holder behavior."
           fi

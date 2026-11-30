@@ -36,7 +36,7 @@ tasks.test {
 }
 
 tasks.jar {
-    archiveFileName.set("MiraCore_1.21.11-26.2.jar")
+    archiveFileName.set("MiraCore_1.21.11-26.3.jar")
 }
 
 tasks.processResources {

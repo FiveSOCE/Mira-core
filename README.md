@@ -6,11 +6,11 @@ ValkyriaCore is the shared infrastructure and server-presentation foundation for
 
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **Paper 1.18.2** | 17 | `ValkyriaCore_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-core/releases/download/dev-1.18.2/ValkyriaCore_1.18.2.jar) |
+| **Paper 1.18.2** | 17 | `MiraCore_1.18.2.jar` | [Download legacy 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Core/releases/download/dev-1.18.2/MiraCore_1.18.2.jar) |
 | **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaCore_1.21.11-26.3.jar` | [Modern releases — awaiting CI verification](https://github.com/FiveSOCE/Valkyria-Core/releases) |
 
 
-**Build status:** ValkyriaCore is currently being rebuilt and verified under its new plugin identity. The previously released ValkyriaCore JAR is a legacy artifact, not the rebranded ValkyriaCore release. The new direct download will be linked automatically after CI successfully verifies the published asset. In-game compatibility of the rebrand is still unverified.
+**Build status:** ValkyriaCore is currently being rebuilt and verified under its new plugin identity. The previously released MiraCore JAR is a legacy artifact, not the new ValkyriaCore release. The new direct download will be linked automatically after CI successfully verifies the published asset. In-game compatibility of the rebrand is still unverified.
 
 **Installation:** Back up the plugin's data directory, remove older copies of this plugin and install only the JAR matching your server version. Never install both builds together.
 

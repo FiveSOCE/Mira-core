@@ -50,7 +50,8 @@ final class ValkyriaDataMigration {
         if (start >= 0 && end > start) {
             migrated = old.substring(0, start).replace("Mira", "Valkyria")
                     + old.substring(start, end)
-                        .replace("MiraCore: \\"FiveSOCE/MIra-core\\"", "ValkyriaCore: \\"FiveSOCE/Valkyria-Core\\"")
+                        .replace("MiraCore: ", "ValkyriaCore: ")
+                        .replace("FiveSOCE/MIra-core", "FiveSOCE/Valkyria-Core")
                     + old.substring(end).replace("Mira", "Valkyria");
         } else {
             // Unexpected user configuration structure: do not rewrite it.

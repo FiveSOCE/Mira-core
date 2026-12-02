@@ -2,7 +2,7 @@ plugins {
     java
 }
 
-group = "com.mira.core"
+group = "com.valkyria.core"
 version = "0.6.1"
 
 repositories {
@@ -36,7 +36,7 @@ tasks.test {
 }
 
 tasks.jar {
-    archiveFileName.set("MiraCore_1.21.11-26.3.jar")
+    archiveFileName.set("ValkyriaCore_1.21.11-26.3.jar")
 }
 
 tasks.processResources {

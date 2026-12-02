@@ -52,7 +52,7 @@ final class ValkyriaDataMigration {
                     + old.substring(start, end)
                         .replace("MiraCore: ", "ValkyriaCore: ")
                         .replace("FiveSOCE/MIra-core", "FiveSOCE/Valkyria-Core")
-                    + old.substring(end).replace("Mira", "Valkyria");
+                    + old.substring(end).replace("Mira", "Valkyria").replace("Valkyriakits.starter", "Mirakits.starter");
         } else {
             // Unexpected user configuration structure: do not rewrite it.
             return;

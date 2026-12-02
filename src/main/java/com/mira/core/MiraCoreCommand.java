@@ -258,7 +258,7 @@ public final class MiraCoreCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        plugin.messages().send(sender, Component.text("Checking Mira GitHub releases...", NamedTextColor.AQUA));
+        plugin.messages().send(sender, Component.text("Checking Valkyria GitHub releases...", NamedTextColor.AQUA));
         plugin.updates().checkNow().whenComplete((statuses, error) ->
                 Bukkit.getScheduler().runTask(plugin, () -> {
                     if (error != null) {
@@ -272,11 +272,11 @@ public final class MiraCoreCommand implements CommandExecutor, TabCompleter {
 
     private void showUpdates(CommandSender sender, List<UpdateService.UpdateStatus> statuses) {
         if (statuses.isEmpty()) {
-            plugin.messages().send(sender, Component.text("No configured Mira modules were available to check.", NamedTextColor.GRAY));
+            plugin.messages().send(sender, Component.text("No configured Valkyria modules were available to check.", NamedTextColor.GRAY));
             return;
         }
         long outdated = statuses.stream().filter(UpdateService.UpdateStatus::updateAvailable).count();
-        plugin.messages().send(sender, Component.text("Mira Updates: " + outdated + " update(s) available", outdated > 0 ? NamedTextColor.YELLOW : NamedTextColor.GREEN));
+        plugin.messages().send(sender, Component.text("Valkyria Updates: " + outdated + " update(s) available", outdated > 0 ? NamedTextColor.YELLOW : NamedTextColor.GREEN));
         for (UpdateService.UpdateStatus status : statuses) {
             if (!status.reachable()) {
                 plugin.messages().send(sender, Component.text(" • " + status.pluginName() + " v" + status.installedVersion()
@@ -289,7 +289,7 @@ public final class MiraCoreCommand implements CommandExecutor, TabCompleter {
                     : " current";
             plugin.messages().send(sender, Component.text(" • " + status.pluginName() + " v" + status.installedVersion() + suffix, color));
         }
-        plugin.messages().send(sender, Component.text("MiraUpdater is report-only. It never downloads or replaces plugin JARs.", NamedTextColor.DARK_GRAY));
+        plugin.messages().send(sender, Component.text("ValkyriaUpdater is report-only. It never downloads or replaces plugin JARs.", NamedTextColor.DARK_GRAY));
     }
 
     private Duration parseDuration(String raw) {
@@ -313,12 +313,12 @@ public final class MiraCoreCommand implements CommandExecutor, TabCompleter {
         plugin.messages().send(sender, Component.text("/valkyriacore status", NamedTextColor.AQUA).append(Component.text(" - Suite health dashboard", NamedTextColor.GRAY)));
         plugin.messages().send(sender, Component.text("/valkyriacore test", NamedTextColor.AQUA).append(Component.text(" - Run Core diagnostics", NamedTextColor.GRAY)));
         plugin.messages().send(sender, Component.text("/valkyriacore why <player> <permission>", NamedTextColor.AQUA).append(Component.text(" - Explain live permission result", NamedTextColor.GRAY)));
-        plugin.messages().send(sender, Component.text("/valkyriacore audit [query]", NamedTextColor.AQUA).append(Component.text(" - Search global Mira audit log", NamedTextColor.GRAY)));
+        plugin.messages().send(sender, Component.text("/valkyriacore audit [query]", NamedTextColor.AQUA).append(Component.text(" - Search global Valkyria audit log", NamedTextColor.GRAY)));
         plugin.messages().send(sender, Component.text("/valkyriacore profiles", NamedTextColor.AQUA).append(Component.text(" - Inspect shared profile cache", NamedTextColor.GRAY)));
         plugin.messages().send(sender, Component.text("/valkyriacore maintenance <status|on|force|off|schedule|cancel>", NamedTextColor.AQUA)
                 .append(Component.text(" - Maintenance countdown, gate and schedules", NamedTextColor.GRAY)));
-        plugin.messages().send(sender, Component.text("/valkyriacore updates [refresh]", NamedTextColor.AQUA).append(Component.text(" - Report installed Mira modules against GitHub releases", NamedTextColor.GRAY)));
-        plugin.messages().send(sender, Component.text("/valkyriacore essentials [sync]", NamedTextColor.AQUA).append(Component.text(" - Inspect/resync Mira-managed EssentialsX messages", NamedTextColor.GRAY)));
+        plugin.messages().send(sender, Component.text("/valkyriacore updates [refresh]", NamedTextColor.AQUA).append(Component.text(" - Report installed Valkyria modules against GitHub releases", NamedTextColor.GRAY)));
+        plugin.messages().send(sender, Component.text("/valkyriacore essentials [sync]", NamedTextColor.AQUA).append(Component.text(" - Inspect/resync Valkyria-managed EssentialsX messages", NamedTextColor.GRAY)));
         plugin.messages().send(sender, Component.text("/valkyriacore reload", NamedTextColor.AQUA).append(Component.text(" - Reload Core config", NamedTextColor.GRAY)));
         return true;
     }

@@ -1,16 +1,18 @@
-name: MiraCore
+name: ValkyriaCore
+# Compatibility alias for existing plugins that still depend on ValkyriaCore.
+provides: [MiraCore]
 version: ${version}
 main: com.mira.core.MiraCorePlugin
 api-version: '1.21'
 authors: [FiveS]
-description: Shared infrastructure and API services for the Mira plugin ecosystem.
+description: Shared infrastructure and API services for the Project Valkyria plugin ecosystem.
 softdepend: [Essentials, LuckPerms]
 
 commands:
-  miracore:
-    description: MiraCore suite dashboard, diagnostics and administration.
-    usage: /miracore [status|test|why|audit|profiles|maintenance|updates|essentials|reload|help]
-    aliases: [mcore]
+  valkyriacore:
+    description: ValkyriaCore suite dashboard, diagnostics and administration.
+    usage: /valkyriacore [status|test|why|audit|profiles|maintenance|updates|essentials|reload|help]
+    aliases: [vcore, miracore, mcore]
     permission: miracore.admin
   rewards:
     description: Preview and claim safely queued Mira rewards.
@@ -30,7 +32,7 @@ commands:
 
 permissions:
   miracore.admin:
-    description: Access to MiraCore administration, audits and diagnostics.
+    description: Access to ValkyriaCore administration, audits and diagnostics.
     default: op
   miracore.maintenance.bypass:
     description: Allows joining while MiraCore maintenance mode is enabled.

@@ -81,7 +81,7 @@ maintenance:
   default-reason: "Server maintenance"
   bypass-permission: "miracore.maintenance.bypass"
 
-  # /miracore maintenance on [reason...] starts this countdown before the gate activates.
+  # /valkyriacore maintenance on [reason...] starts this countdown before the gate activates.
   # Use "force" for immediate activation.
   activation-countdown-seconds: 30
 
@@ -149,7 +149,7 @@ starter:
   starting-group: "default"
   # ValkyriaCore ensures these are attached to the starting group.
   starting-group-permissions:
-    - "Valkyriakits.starter"
+    - "Mirakits.starter"
     - "miracore.guides"
   # Run as console after a true first join.
   console-commands: []

@@ -1,42 +1,52 @@
-# MiraCore
+# ValkyriaCore
 
-MiraCore is the shared infrastructure and server-presentation foundation for the **Mira Minecraft plugin ecosystem**. It provides messaging, registered service APIs, player profiles, cooldowns, audit logs, diagnostics, maintenance, rewards, starter kits/guides, join-message ownership, paid repairs and an optional EssentialsX presentation bridge.
+ValkyriaCore is the shared infrastructure and server-presentation foundation for the **Project Valkyria Minecraft plugin ecosystem**. It provides messaging, registered service APIs, player profiles, cooldowns, audit logs, diagnostics, maintenance, rewards, starter kits/guides, join-message ownership, paid repairs and an optional EssentialsX presentation bridge.
 
 ## Downloads and compatibility
 
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **Paper 1.18.2** | 17 | `MiraCore_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-core/releases/download/dev-1.18.2/MiraCore_1.18.2.jar) |
-| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `MiraCore_1.21.11-26.3.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-core/releases/download/compat-modern-1.21.11-26.3/MiraCore_1.21.11-26.3.jar) |
+| **Paper 1.18.2** | 17 | `ValkyriaCore_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-core/releases/download/dev-1.18.2/ValkyriaCore_1.18.2.jar) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaCore_1.21.11-26.3.jar` | [Modern releases — awaiting CI verification](https://github.com/FiveSOCE/Valkyria-Core/releases) |
 
 
-**Build status:** The modern 26.3 JAR has passed the configured GitHub Actions compilation checks and its release asset was downloaded and verified by the publication workflow. In-game testing remains outstanding; versions 1.19–1.21.10 are not verified.
+**Build status:** ValkyriaCore is currently being rebuilt and verified under its new plugin identity. The previously released ValkyriaCore JAR is a legacy artifact, not the rebranded ValkyriaCore release. The new direct download will be linked automatically after CI successfully verifies the published asset. In-game compatibility of the rebrand is still unverified.
 
 **Installation:** Back up the plugin's data directory, remove older copies of this plugin and install only the JAR matching your server version. Never install both builds together.
 
-[Legacy source](https://github.com/FiveSOCE/Mira-core/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-core) · [All releases](https://github.com/FiveSOCE/Mira-core/releases)
+[Legacy source](https://github.com/FiveSOCE/Valkyria-Core/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Valkyria-Core) · [All releases](https://github.com/FiveSOCE/Valkyria-Core/releases)
+
+## Rebrand and compatibility bridge
+
+This is the first stage of the Project Valkyria rebrand. The **plugin identity** is `ValkyriaCore`; the admin command is `/valkyriacore` (aliases `/vcore`, `/miracore`, `/mcore`).
+
+- `plugin.yml` declares `provides: [MiraCore]`, allowing unconverted plugins depending on `MiraCore` to resolve their dependency on the new plugin.
+- Existing compiled `com.mira.core.*` API classes and the `miracore.*` permission nodes remain temporarily supported while dependent repositories migrate. Do not rename or remove them yet.
+- On first startup, ValkyriaCore copies files not already present from `plugins/MiraCore/` into `plugins/ValkyriaCore/`, leaving the original folder intact. Presentation strings in a copied legacy config are updated without rewriting sibling plugin identities.
+- **Back up** the server before swapping JARs, and install only one Core JAR. Test dependent plugins and data migration on a staging server.
+- Legacy Paper 1.18.2 release files and source remain unchanged; those artifacts still use the original MiraCore identity.
 
 ## Dependencies and installation
 
 - **Required:** Paper matching the chosen version; correct Java runtime.
-- **Required Mira plugins:** None. MiraCore is the shared foundation; it does not require another Mira plugin.
+- **Required Valkyria plugins:** None. ValkyriaCore is the shared foundation; it does not require another Valkyria plugin.
 - **Optional:** LuckPerms for join prefixes and starter-group permission provisioning.
 - **Optional:** EssentialsX for locale/message synchronisation and the paid repair economy. Repairs needing economy payment require a functioning EssentialsX economy.
-- **Other Mira plugins:** Many declare `depend: [MiraCore]` and will not load if MiraCore does not load first.
+- **Other Valkyria plugins:** Many declare `depend: [ValkyriaCore]` and will not load if ValkyriaCore does not load first.
 
 ## Commands and permissions
 
 | Command | Permission | Function |
 | --- | --- | --- |
-| `/miracore status` (alias `/mcore`) | `miracore.admin` | Suite module status |
-| `/miracore test` | `miracore.admin` | Diagnostic checks |
-| `/miracore why <player> <permission>` | `miracore.admin` | Permission investigation |
-| `/miracore audit [query]` | `miracore.admin` | Audit history |
-| `/miracore profiles` | `miracore.admin` | Player profile information |
-| `/miracore maintenance ...` | `miracore.admin` | Schedule or manage maintenance |
-| `/miracore updates [refresh]` | `miracore.admin` | Report-only release checker |
-| `/miracore essentials [sync]` | `miracore.admin` | EssentialsX presentation settings |
-| `/miracore reload` | `miracore.admin` | Reload configuration |
+| `/valkyriacore status` (alias `/mcore`) | `miracore.admin` | Suite module status |
+| `/valkyriacore test` | `miracore.admin` | Diagnostic checks |
+| `/valkyriacore why <player> <permission>` | `miracore.admin` | Permission investigation |
+| `/valkyriacore audit [query]` | `miracore.admin` | Audit history |
+| `/valkyriacore profiles` | `miracore.admin` | Player profile information |
+| `/valkyriacore maintenance ...` | `miracore.admin` | Schedule or manage maintenance |
+| `/valkyriacore updates [refresh]` | `miracore.admin` | Report-only release checker |
+| `/valkyriacore essentials [sync]` | `miracore.admin` | EssentialsX presentation settings |
+| `/valkyriacore reload` | `miracore.admin` | Reload configuration |
 | `/guides` | `miracore.guides` | Open configurable guide library |
 | `/rewards` | `miracore.rewards` | Claim queued rewards |
 | `/claim <code>` | `miracore.rewards` | Redeem claim codes |
@@ -60,11 +70,11 @@ Configurable integrations and cooldown bypass permissions may add additional acc
 
 ## Core Services
 
-MiraCore registers shared services through Bukkit so other Mira plugins can retrieve suite functionality without hidden static coupling.
+ValkyriaCore registers shared services through Bukkit so other Valkyria plugins can retrieve suite functionality without hidden static coupling.
 
 Current responsibilities include:
 
-- shared `Mira >>` messaging and presentation
+- shared `Valkyria >>` messaging and presentation
 - module registration and health state
 - shared cooldown service
 - persistent player profiles
@@ -72,7 +82,7 @@ Current responsibilities include:
 - notifications and pagination helpers
 - BossBar presentation
 - maintenance scheduling and server-list MOTD authority
-- report-only Mira release checking
+- report-only Valkyria release checking
 - persistent reward queue and claim codes
 - first-join starter workflow and `/guides`
 - server-wide consumable cooldowns
@@ -82,7 +92,7 @@ Current responsibilities include:
 
 ## Join Message Ownership
 
-MiraCore owns the server's public join message.
+ValkyriaCore owns the server's public join message.
 
 The default format is:
 
@@ -90,7 +100,7 @@ The default format is:
 %rank% %player% Has Joined.
 ```
 
-`%rank%` uses the player's LuckPerms prefix when available and falls back to the primary group when needed. Legacy Mira MOTD join output is suppressed, and the EssentialsX custom join/new-username join messages are synchronized to empty strings so duplicate global join lines are avoided.
+`%rank%` uses the player's LuckPerms prefix when available and falls back to the primary group when needed. Legacy Valkyria MOTD join output is suppressed, and the EssentialsX custom join/new-username join messages are synchronized to empty strings so duplicate global join lines are avoided.
 
 Faction-specific member login notifications are controlled separately by MiraFactions.
 
@@ -103,7 +113,7 @@ The first-join workflow is configuration driven. Server owners can configure:
 - `/guides` GUI layout
 - book names, metadata and pages
 
-The default Mira setup includes:
+The default Valkyria setup includes:
 
 - Factions How To
 - Custom Enchants Guide
@@ -113,7 +123,7 @@ The configured starting LuckPerms group can also be ensured access to the starte
 
 ## Shared Consumable Cooldowns
 
-MiraCore currently owns configurable native Paper cooldowns for:
+ValkyriaCore currently owns configurable native Paper cooldowns for:
 
 - Ender Pearls — default **3 seconds**
 - Enchanted Golden Apples — default **5 minutes**
@@ -124,7 +134,7 @@ Active cooldowns use Paper's material cooldown overlay and blocked uses show the
 
 ## Repairs — v0.6.0
 
-MiraCore owns the player-facing repair flow:
+ValkyriaCore owns the player-facing repair flow:
 
 - `/fix hand` repairs the damaged item in the player's main hand and charges the configured repair cost.
 - `/fix all` repairs damaged inventory equipment/items, charges per damaged item and has a default 5-hour cooldown.
@@ -136,7 +146,7 @@ Repair pricing, permissions and cooldown behaviour remain configurable.
 
 ### `/rewards`
 
-MiraCore provides a persistent per-player reward queue with:
+ValkyriaCore provides a persistent per-player reward queue with:
 
 - paginated reward browsing
 - item/command preview
@@ -151,7 +161,7 @@ Global claim codes are configured in `claim-codes.yml`. Codes can require permis
 
 ## Maintenance and MOTD
 
-MiraCore is the suite authority for normal and maintenance server-list presentation.
+ValkyriaCore is the suite authority for normal and maintenance server-list presentation.
 
 Maintenance supports:
 
@@ -168,12 +178,12 @@ When maintenance activates, connected players are deliberately kicked and bypass
 
 ## EssentialsX Presentation Bridge
 
-MiraCore can own EssentialsX player-facing message text while EssentialsX remains the command/functionality backend.
+ValkyriaCore can own EssentialsX player-facing message text while EssentialsX remains the command/functionality backend.
 
 The bridge:
 
 - imports EssentialsX message keys
-- stores the editable MiraCore master properties file
+- stores the editable ValkyriaCore master properties file
 - preserves administrator edits
 - adds newly introduced Essentials keys safely
 - deploys the generated Essentials locale override
@@ -182,23 +192,23 @@ The bridge:
 Useful commands:
 
 ```text
-/miracore essentials
-/miracore essentials sync
+/valkyriacore essentials
+/valkyriacore essentials sync
 ```
 
 ## Commands
 
 | Command | Permission | Purpose |
 | --- | --- | --- |
-| `/miracore status` | `miracore.admin` | Shows registered Mira modules and health. |
-| `/miracore test` | `miracore.admin` | Runs diagnostics/self-tests. |
-| `/miracore why <player> <permission>` | `miracore.admin` | Explains a player's permission result. |
-| `/miracore audit [query]` | `miracore.admin` | Views/searches shared audit history. |
-| `/miracore profiles` | `miracore.admin` | Shows shared profile information. |
-| `/miracore maintenance ...` | `miracore.admin` | Manages maintenance mode and schedules. |
-| `/miracore updates [refresh]` | `miracore.admin` | Checks installed Mira versions against releases. |
-| `/miracore essentials [sync]` | `miracore.admin` | Shows/synchronizes the Essentials presentation bridge. |
-| `/miracore reload` | `miracore.admin` | Reloads MiraCore configuration. |
+| `/valkyriacore status` | `miracore.admin` | Shows registered Valkyria modules and health. |
+| `/valkyriacore test` | `miracore.admin` | Runs diagnostics/self-tests. |
+| `/valkyriacore why <player> <permission>` | `miracore.admin` | Explains a player's permission result. |
+| `/valkyriacore audit [query]` | `miracore.admin` | Views/searches shared audit history. |
+| `/valkyriacore profiles` | `miracore.admin` | Shows shared profile information. |
+| `/valkyriacore maintenance ...` | `miracore.admin` | Manages maintenance mode and schedules. |
+| `/valkyriacore updates [refresh]` | `miracore.admin` | Checks installed Valkyria versions against releases. |
+| `/valkyriacore essentials [sync]` | `miracore.admin` | Shows/synchronizes the Essentials presentation bridge. |
+| `/valkyriacore reload` | `miracore.admin` | Reloads ValkyriaCore configuration. |
 | `/guides` | `miracore.guides` | Opens the permanent guide library. |
 | `/rewards` | `miracore.rewards` | Opens queued rewards. |
 | `/claim <code>` | `miracore.rewards` | Redeems a claim code into the reward queue. |

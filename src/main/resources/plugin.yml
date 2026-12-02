@@ -1,5 +1,5 @@
 name: ValkyriaCore
-# Compatibility alias for existing plugins that still depend on ValkyriaCore.
+# Compatibility alias for existing plugins that still depend on MiraCore.
 provides: [MiraCore]
 version: ${version}
 main: com.mira.core.MiraCorePlugin
@@ -15,11 +15,11 @@ commands:
     aliases: [vcore, miracore, mcore]
     permission: miracore.admin
   rewards:
-    description: Preview and claim safely queued Mira rewards.
+    description: Preview and claim safely queued Valkyria rewards.
     usage: /rewards
     permission: miracore.rewards
   claim:
-    description: Redeem a global Mira claim code into the reward queue.
+    description: Redeem a global Valkyria claim code into the reward queue.
     usage: /claim <code>
     permission: miracore.rewards
   guides:

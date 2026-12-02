@@ -63,7 +63,7 @@ jobs:
           if gh release view valkyria-modern-1.21.11-26.3 >/dev/null 2>&1; then
             gh release upload valkyria-modern-1.21.11-26.3 build/libs/ValkyriaCore_1.21.11-26.3.jar --clobber
           else
-            gh release create valkyria-modern-1.21.11-26.3 build/libs/ValkyriaCore_1.21.11-26.3.jar --target "${{ github.sha }}" --title "ValkyriaCore modern 1.21.11-26.3" --notes "Moves /fix hand and /fix all into MiraCore with paid repairs, permissions and a 5-hour /fix all cooldown. /fix hand costs $15,000; /fix all costs $5,000 per damaged item. Also replaces the /guides click path with tracked menu instances and direct slot mapping so guide selections no longer depend on Bukkit inventory-holder behavior."
+            gh release create valkyria-modern-1.21.11-26.3 build/libs/ValkyriaCore_1.21.11-26.3.jar --target "${{ github.sha }}" --title "ValkyriaCore modern 1.21.11-26.3" --notes "Rebrands MiraCore to ValkyriaCore while preserving the legacy MiraCore plugin alias and Java API for compatibility. Moves /fix hand and /fix all into ValkyriaCore with paid repairs, permissions and a 5-hour /fix all cooldown. /fix hand costs $15,000; /fix all costs $5,000 per damaged item. Also replaces the /guides click path with tracked menu instances and direct slot mapping so guide selections no longer depend on Bukkit inventory-holder behavior."
           fi
 
       - name: Verify published release asset
@@ -90,7 +90,7 @@ jobs:
           content = path.read_text()
           tag = "valkyria-modern-1.21.11-26.3"
           jar = "ValkyriaCore_1.21.11-26.3.jar"
-          url = f"https://github.com/FiveSOCE/Mira-core/releases/download/{tag}/{jar}"
+          url = f"https://github.com/FiveSOCE/Valkyria-Core/releases/download/{tag}/{jar}"
           row = f"| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `{jar}` | [Download modern JAR]({url}) |"
           content, count = re.subn(r"(?m)^\| \*\*Paper 1\.21\.11–26\.3\*\* \|.*$", lambda _: row, content)
           if count != 1:

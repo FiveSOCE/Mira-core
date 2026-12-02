@@ -52,18 +52,18 @@ jobs:
         run: gradle clean test build -PpaperApiVersion=1.21.11-R0.1-SNAPSHOT -PcompileJavaVersion=21 -PbytecodeJavaVersion=21 --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: MiraCore_1.21.11-26.3
-          path: build/libs/MiraCore_1.21.11-26.3.jar
+          name: ValkyriaCore_1.21.11-26.3
+          path: build/libs/ValkyriaCore_1.21.11-26.3.jar
           if-no-files-found: error
       - name: Publish release
         if: success() && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view compat-modern-1.21.11-26.3 >/dev/null 2>&1; then
-            gh release upload compat-modern-1.21.11-26.3 build/libs/MiraCore_1.21.11-26.3.jar --clobber
+          if gh release view valkyria-modern-1.21.11-26.3 >/dev/null 2>&1; then
+            gh release upload valkyria-modern-1.21.11-26.3 build/libs/ValkyriaCore_1.21.11-26.3.jar --clobber
           else
-            gh release create compat-modern-1.21.11-26.3 build/libs/MiraCore_1.21.11-26.3.jar --target "${{ github.sha }}" --title "MiraCore modern 1.21.11-26.3" --notes "Moves /fix hand and /fix all into MiraCore with paid repairs, permissions and a 5-hour /fix all cooldown. /fix hand costs $15,000; /fix all costs $5,000 per damaged item. Also replaces the /guides click path with tracked menu instances and direct slot mapping so guide selections no longer depend on Bukkit inventory-holder behavior."
+            gh release create valkyria-modern-1.21.11-26.3 build/libs/ValkyriaCore_1.21.11-26.3.jar --target "${{ github.sha }}" --title "ValkyriaCore modern 1.21.11-26.3" --notes "Moves /fix hand and /fix all into MiraCore with paid repairs, permissions and a 5-hour /fix all cooldown. /fix hand costs $15,000; /fix all costs $5,000 per damaged item. Also replaces the /guides click path with tracked menu instances and direct slot mapping so guide selections no longer depend on Bukkit inventory-holder behavior."
           fi
 
       - name: Verify published release asset
@@ -71,8 +71,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="compat-modern-1.21.11-26.3"
-          JAR="MiraCore_1.21.11-26.3.jar"
+          TAG="valkyria-modern-1.21.11-26.3"
+          JAR="ValkyriaCore_1.21.11-26.3.jar"
           gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fx "$JAR"
           mkdir -p verified-release
           gh release download "$TAG" --pattern "$JAR" --dir verified-release --clobber
@@ -88,8 +88,8 @@ jobs:
           import re
           path = Path("README.md")
           content = path.read_text()
-          tag = "compat-modern-1.21.11-26.3"
-          jar = "MiraCore_1.21.11-26.3.jar"
+          tag = "valkyria-modern-1.21.11-26.3"
+          jar = "ValkyriaCore_1.21.11-26.3.jar"
           url = f"https://github.com/FiveSOCE/Mira-core/releases/download/{tag}/{jar}"
           row = f"| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `{jar}` | [Download modern JAR]({url}) |"
           content, count = re.subn(r"(?m)^\| \*\*Paper 1\.21\.11–26\.3\*\* \|.*$", lambda _: row, content)
@@ -102,6 +102,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
           if ! git diff --cached --quiet; then
-            git commit -m "docs: link verified MiraCore 26.3 release JAR [skip ci]"
+            git commit -m "docs: link verified ValkyriaCore 26.3 release JAR [skip ci]"
             git push origin HEAD:main
           fi

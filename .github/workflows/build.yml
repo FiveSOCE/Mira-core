@@ -69,7 +69,7 @@ jobs:
       - name: Verify published release asset
         if: success() && github.ref == 'refs/heads/main'
         env:
-          GH_TOKEN: __TOKEN__
+          GH_TOKEN: ${{ github.token }}
         run: |
           TAG="compat-modern-1.21.11-26.3"
           JAR="MiraCore_1.21.11-26.3.jar"
@@ -81,7 +81,7 @@ jobs:
       - name: Publish verified direct download to README
         if: success() && github.ref == 'refs/heads/main'
         env:
-          GH_TOKEN: __TOKEN__
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
           from pathlib import Path

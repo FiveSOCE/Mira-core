@@ -80,7 +80,7 @@ public final class CorePlayerJoinService implements Listener {
 
         if (!plugin.getConfig().getBoolean("join-message.enabled", true)) return;
 
-        // MiraCore is the sole public join-message owner.
+        // ValkyriaCore is the sole public join-message owner.
         event.joinMessage(null);
 
         Component line = LEGACY.deserialize(normalizeLegacy(render(player)));

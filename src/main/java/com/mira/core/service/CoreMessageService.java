@@ -10,7 +10,7 @@ import java.util.Objects;
 
 public final class CoreMessageService implements MessageService {
     private static final LegacyComponentSerializer LEGACY = LegacyComponentSerializer.legacyAmpersand();
-    private static final String DEFAULT_PREFIX = "&5&lMira &8>> &r";
+    private static final String DEFAULT_PREFIX = "&5&lValkyria &8>> &r";
 
     private final JavaPlugin plugin;
     private volatile Component prefix = Component.empty();

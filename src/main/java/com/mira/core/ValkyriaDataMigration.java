@@ -31,12 +31,22 @@ final class ValkyriaDataMigration {
                 if (!Files.exists(target)) {
                     Files.copy(source, target, StandardCopyOption.COPY_ATTRIBUTES);
                     if (relative.toString().equals("config.yml")) rebrandImportedConfig(target);
+                    if (relative.getFileName().toString().startsWith("essentials-messages_")
+                            && relative.getFileName().toString().endsWith(".properties")) {
+                        rebrandImportedEssentialsMessages(target);
+                    }
                 }
             }
             plugin.getLogger().info("Legacy MiraCore data migration checked. Original plugins/MiraCore data is retained as a backup.");
         } catch (IOException e) {
             throw new IllegalStateException("Cannot safely migrate MiraCore data into ValkyriaCore. Plugin startup aborted to prevent data loss.", e);
         }
+    }
+
+    private static void rebrandImportedEssentialsMessages(Path target) throws IOException {
+        String old = Files.readString(target, StandardCharsets.UTF_8);
+        String updated = old.replace("<bold>Mira</bold>", "<bold>Valkyria</bold>");
+        if (!updated.equals(old)) Files.writeString(target, updated, StandardCharsets.UTF_8);
     }
 
     /** Replace only presentation in an imported old default. Leave all other modules' IDs intact. */

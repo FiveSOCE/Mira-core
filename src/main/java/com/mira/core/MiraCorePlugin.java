@@ -14,7 +14,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public final class MiraCorePlugin extends JavaPlugin {
+/** Legacy Java API entry point retained for already-compiled Mira integrations. */
+public class MiraCorePlugin extends JavaPlugin {
     private CoreMessageService messageService;
     private CoreServiceRegistry serviceRegistry;
     private CoreCooldownService cooldownService;

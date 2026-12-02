@@ -2,7 +2,7 @@ name: ValkyriaCore
 # Compatibility alias for existing plugins that still depend on MiraCore.
 provides: [MiraCore]
 version: ${version}
-main: com.mira.core.MiraCorePlugin
+main: com.valkyria.core.ValkyriaCorePlugin
 api-version: '1.21'
 authors: [FiveS]
 description: Shared infrastructure and API services for the Project Valkyria plugin ecosystem.

@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.nio.charset.StandardCharsets;
 import java.util.stream.Stream;
 
 /**
@@ -29,11 +30,32 @@ final class ValkyriaDataMigration {
                 Files.createDirectories(target.getParent());
                 if (!Files.exists(target)) {
                     Files.copy(source, target, StandardCopyOption.COPY_ATTRIBUTES);
+                    if (relative.toString().equals("config.yml")) rebrandImportedConfig(target);
                 }
             }
             plugin.getLogger().info("Legacy MiraCore data migration checked. Original plugins/MiraCore data is retained as a backup.");
         } catch (IOException e) {
             throw new IllegalStateException("Cannot safely migrate MiraCore data into ValkyriaCore. Plugin startup aborted to prevent data loss.", e);
         }
+    }
+
+    /** Replace only presentation in an imported old default. Leave all other modules' IDs intact. */
+    private static void rebrandImportedConfig(Path target) throws IOException {
+        String old = Files.readString(target, StandardCharsets.UTF_8);
+        String separator = "# Report-only GitHub release checks.";
+        String remainder = "# First-join starter workflow.";
+        int start = old.indexOf(separator);
+        int end = old.indexOf(remainder);
+        String migrated;
+        if (start >= 0 && end > start) {
+            migrated = old.substring(0, start).replace("Mira", "Valkyria")
+                    + old.substring(start, end)
+                        .replace("MiraCore: \\"FiveSOCE/MIra-core\\"", "ValkyriaCore: \\"FiveSOCE/Valkyria-Core\\"")
+                    + old.substring(end).replace("Mira", "Valkyria");
+        } else {
+            // Unexpected user configuration structure: do not rewrite it.
+            return;
+        }
+        Files.writeString(target, migrated, StandardCharsets.UTF_8);
     }
 }

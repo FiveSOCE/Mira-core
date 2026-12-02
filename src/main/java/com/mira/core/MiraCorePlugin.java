@@ -39,6 +39,7 @@ public final class MiraCorePlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        ValkyriaDataMigration.migrate(this);
         saveDefaultConfig();
 
         messageService = new CoreMessageService(this);
@@ -80,7 +81,7 @@ public final class MiraCorePlugin extends JavaPlugin {
         serviceRegistry.register(MaintenanceService.class, maintenanceService);
         serviceRegistry.register(UpdateService.class, updateService);
         serviceRegistry.register(RewardService.class, rewardService);
-        moduleRegistry.register(this, "MiraCore");
+        moduleRegistry.register(this, "ValkyriaCore");
 
         getServer().getPluginManager().registerEvents(new CoreProfileListener(profileService), this);
         getServer().getPluginManager().registerEvents(new CoreBossBarListener(bossBarService), this);
@@ -95,8 +96,8 @@ public final class MiraCorePlugin extends JavaPlugin {
         for (Player player : getServer().getOnlinePlayers()) profileService.touch(player.getUniqueId(), player.getName(), true);
 
         MiraCoreCommand executor = new MiraCoreCommand(this);
-        PluginCommand command = getCommand("miracore");
-        if (command == null) throw new IllegalStateException("miracore command is missing from plugin.yml");
+        PluginCommand command = getCommand("valkyriacore");
+        if (command == null) throw new IllegalStateException("valkyriacore command is missing from plugin.yml");
         command.setExecutor(executor);
         command.setTabCompleter(executor);
 
@@ -116,7 +117,7 @@ public final class MiraCorePlugin extends JavaPlugin {
         fixCommand.setExecutor(fixService);
 
         if (getServer().getPluginManager().getPlugin("MOTD") != null) {
-            getLogger().warning("A separate plugin named MOTD is installed. MiraCore now owns the server-list MOTD; remove the old MOTD JAR to avoid competing ping listeners.");
+            getLogger().warning("A separate plugin named MOTD is installed. ValkyriaCore now owns the server-list MOTD; remove the old MOTD JAR to avoid competing ping listeners.");
         }
 
         getServer().getScheduler().runTask(this, () -> {
@@ -126,7 +127,7 @@ public final class MiraCorePlugin extends JavaPlugin {
             }
         });
 
-        getLogger().info("MiraCore v" + api.version() + " enabled. Shared suite services registered.");
+        getLogger().info("ValkyriaCore v" + api.version() + " enabled. Shared suite services registered.");
 
         if (getConfig().getBoolean("diagnostics.startup-check", true)) {
             getServer().getScheduler().runTask(this, () -> {
@@ -134,7 +135,7 @@ public final class MiraCorePlugin extends JavaPlugin {
                 if (report.passed()) {
                     getLogger().info("Startup diagnostics passed " + report.passedCount() + "/" + report.checks().size() + " checks.");
                 } else {
-                    getLogger().warning("Startup diagnostics failed: " + report.passedCount() + "/" + report.checks().size() + " checks passed. Run /miracore test for details.");
+                    getLogger().warning("Startup diagnostics failed: " + report.passedCount() + "/" + report.checks().size() + " checks passed. Run /valkyriacore test for details.");
                 }
             });
         }

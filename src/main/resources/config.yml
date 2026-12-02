@@ -1,30 +1,30 @@
-# EssentialsX remains the command/functionality backend. MiraCore owns its player-facing message bundle.
+# EssentialsX remains the command/functionality backend. ValkyriaCore owns its player-facing message bundle.
 integrations:
   essentials:
     enabled: true
 
-    # MiraCore manages this EssentialsX locale and deploys messages_<locale>.properties.
+    # ValkyriaCore manages this EssentialsX locale and deploys messages_<locale>.properties.
     locale: "en"
 
-    # When enabled, MiraCore keeps EssentialsX on the locale above and disables per-player locale
-    # so every player sees the same Mira-controlled command text.
+    # When enabled, ValkyriaCore keeps EssentialsX on the locale above and disables per-player locale
+    # so every player sees the same Valkyria-controlled command text.
     enforce-locale: true
 
-    # Keeps EssentialsX help, usage, errors and confirmations short and Mira-like.
+    # Keeps EssentialsX help, usage, errors and confirmations short and Valkyria-like.
     simplify:
       enabled: true
 
     style:
-      # Applied to normal EssentialsX feedback messages when MiraCore first imports a message key.
+      # Applied to normal EssentialsX feedback messages when ValkyriaCore first imports a message key.
       apply-prefix: false
-      prefix: "<dark_purple><bold>Mira</bold> <dark_gray>» <reset>"
+      prefix: "<dark_purple><bold>Valkyria</bold> <dark_gray>» <reset>"
 
-      # Only keys explicitly listed here may receive the Mira prefix.
+      # Only keys explicitly listed here may receive the Valkyria prefix.
       # Essentials reuses many translation values as arguments inside other messages,
       # so global prefixing can corrupt output such as /gms.
       prefix-keys: []
 
-      # EssentialsX <primary>/<secondary> tags are rewritten into the Mira palette on first import.
+      # EssentialsX <primary>/<secondary> tags are rewritten into the Valkyria palette on first import.
       primary: "<gray>"
       secondary: "<light_purple>"
 
@@ -37,10 +37,10 @@ integrations:
         - "socialSpyMsgFormatFrom"
         - "socialSpyMsgFormatTo"
 
-# Prefix used by MiraCore chat output.
-prefix: "&5&lMira &8>> &r"
+# Prefix used by ValkyriaCore chat output.
+prefix: "&5&lValkyria &8>> &r"
 
-# MiraCore owns the one public join line.
+# ValkyriaCore owns the one public join line.
 join-message:
   enabled: true
   format: "%rank% &f%player% Has Joined."
@@ -53,21 +53,21 @@ diagnostics:
 audit:
   max-entries: 5000
 
-# MiraCore owns the normal server-list MOTD and maintenance override.
+# ValkyriaCore owns the normal server-list MOTD and maintenance override.
 # Remove any old MOTD plugin once this build is installed to avoid competing ping listeners.
 motd:
   normal:
     lines:
-      - "&5&lMira &8| &fFactions"
+      - "&5&lValkyria &8| &fFactions"
       - "&7Welcome to the server"
   maintenance:
     lines:
-      - "&5&lMira &8| &cMAINTENANCE"
+      - "&5&lValkyria &8| &cMAINTENANCE"
       - "&7%reason%"
   join:
     enabled: false
     messages:
-      - "&5&lMira &8>> &fWelcome to the server."
+      - "&5&lValkyria &8>> &fWelcome to the server."
   max-players:
     modify: false
     value: 200
@@ -90,22 +90,22 @@ maintenance:
 
   # Every connected player is kicked when maintenance activates.
   # Bypass permission controls re-entry only.
-  kick-message: "&5&lMira &8>> &cThe server is now under maintenance. &7Reason: &f%reason%"
+  kick-message: "&5&lValkyria &8>> &cThe server is now under maintenance. &7Reason: &f%reason%"
 
   # Legacy single-line getter kept for API compatibility. Server-list rendering uses motd.maintenance.lines.
-  motd: "&5&lMira &8- &cMaintenance"
+  motd: "&5&lValkyria &8- &cMaintenance"
 
   messages:
-    countdown: "&5&lMira &8>> &eMaintenance begins in &f%time%&e. &7%reason%"
-    active: "&5&lMira &8>> &cMaintenance mode is now active. &7%reason%"
-    disabled: "&5&lMira &8>> &aMaintenance mode has ended. The server is open again."
+    countdown: "&5&lValkyria &8>> &eMaintenance begins in &f%time%&e. &7%reason%"
+    active: "&5&lValkyria &8>> &cMaintenance mode is now active. &7%reason%"
+    disabled: "&5&lValkyria &8>> &aMaintenance mode has ended. The server is open again."
 
-# Report-only GitHub release checks. MiraCore never downloads or replaces JARs.
+# Report-only GitHub release checks. ValkyriaCore never downloads or replaces JARs.
 updater:
   enabled: true
   timeout-seconds: 8
   repositories:
-    MiraCore: "FiveSOCE/MIra-core"
+    ValkyriaCore: "FiveSOCE/Valkyria-Core"
     MiraFactions: "FiveSOCE/Mira-Factions"
     MiraSpawners: "FiveSOCE/Mira-Spawners"
     MiraShop: "FiveSOCE/Mira-shop"
@@ -147,13 +147,13 @@ starter:
   first-join-only: true
   # LuckPerms group new players begin in.
   starting-group: "default"
-  # MiraCore ensures these are attached to the starting group.
+  # ValkyriaCore ensures these are attached to the starting group.
   starting-group-permissions:
-    - "Mirakits.starter"
+    - "Valkyriakits.starter"
     - "miracore.guides"
   # Run as console after a true first join.
   console-commands: []
-  # Run as the joining player. Mira defaults to claiming the starter kit.
+  # Run as the joining player. Valkyria defaults to claiming the starter kit.
   player-commands:
     - "kit starter"
   # Physical guide books given on first join.
@@ -161,25 +161,25 @@ starter:
     - "factions"
     - "enchants"
     - "events"
-  message: "&dWelcome! &7Your starter kit and Mira guide books are ready. Use &f/guides &7any time to reopen them."
+  message: "&dWelcome! &7Your starter kit and Valkyria guide books are ready. Use &f/guides &7any time to reopen them."
 
 # Permanent player-facing reference library.
 guides:
   enabled: true
-  title: "&5&lMira Guides"
+  title: "&5&lValkyria Guides"
   rows: 3
   entries:
     factions:
       slot: 11
       icon: WRITTEN_BOOK
       name: "&dFactions How To"
-      author: "Mira"
+      author: "Valkyria"
       lore:
         - "&7Claims, power, faction money,"
         - "&7chat and the commands you need."
       pages:
         - |
-          &5&lMira Factions
+          &5&lValkyria Factions
 
           &0Create:
           &5/f create <name>
@@ -248,7 +248,7 @@ guides:
       slot: 13
       icon: ENCHANTED_BOOK
       name: "&dCustom Enchants Guide"
-      author: "Mira"
+      author: "Valkyria"
       lore:
         - "&7Runes, applying enchants,"
         - "&7equipment and backpacks."
@@ -256,7 +256,7 @@ guides:
         - |
           &5&lCustom Enchants
 
-          &0Mira custom enchants are applied using Runes.
+          &0Valkyria custom enchants are applied using Runes.
 
           &0Each Rune shows its enchant, level and compatible equipment.
         - |
@@ -287,14 +287,14 @@ guides:
       slot: 15
       icon: RECOVERY_COMPASS
       name: "&dEvents Guide"
-      author: "Mira"
+      author: "Valkyria"
       lore:
         - "&7Airdrops and Pinata events."
       pages:
         - |
           &5&lServer Events
 
-          &0Mira runs special events with public announcements when they begin.
+          &0Valkyria runs special events with public announcements when they begin.
 
           &0The two main events covered here are Airdrops and Pinata.
         - |

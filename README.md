@@ -7,10 +7,10 @@ MiraCore is the shared infrastructure and server-presentation foundation for the
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
 | **Paper 1.18.2** | 17 | `MiraCore_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-core/releases/download/dev-1.18.2/MiraCore_1.18.2.jar) |
-| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `MiraCore_1.21.11-26.3.jar` | [Modern releases (26.3 CI pending)](https://github.com/FiveSOCE/Mira-core/releases) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `MiraCore_1.21.11-26.3.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-core/releases/download/compat-modern-1.21.11-26.3/MiraCore_1.21.11-26.3.jar) |
 
 
-**Build status:** The modern 26.3 artifact is generated only after GitHub Actions successfully compiles against both Paper 1.21.11 and Paper 26.3. Check the Releases page for the new `MiraCore_1.21.11-26.3.jar`; until verified, the previous 26.2 download remains a separate historical release. In-game testing is still required.
+**Build status:** The modern 26.3 JAR has passed the configured GitHub Actions compilation checks and its release asset was downloaded and verified by the publication workflow. In-game testing remains outstanding; versions 1.19–1.21.10 are not verified.
 
 **Installation:** Back up the plugin's data directory, remove older copies of this plugin and install only the JAR matching your server version. Never install both builds together.
 

@@ -25,7 +25,7 @@ public final class MiraCoreCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!sender.hasPermission("miracore.admin")) {
-            plugin.messages().send(sender, Component.text("You do not have permission to use MiraCore admin commands.", NamedTextColor.RED));
+            plugin.messages().send(sender, Component.text("You do not have permission to use ValkyriaCore admin commands.", NamedTextColor.RED));
             return true;
         }
         String sub = args.length == 0 ? "status" : args[0].toLowerCase(Locale.ROOT);
@@ -48,7 +48,7 @@ public final class MiraCoreCommand implements CommandExecutor, TabCompleter {
         Runtime runtime = Runtime.getRuntime();
         long used = (runtime.totalMemory() - runtime.freeMemory()) / 1024L / 1024L;
         long max = runtime.maxMemory() / 1024L / 1024L;
-        plugin.messages().send(sender, Component.text("Mira Suite Dashboard", NamedTextColor.LIGHT_PURPLE));
+        plugin.messages().send(sender, Component.text("Valkyria Suite Dashboard", NamedTextColor.LIGHT_PURPLE));
         plugin.messages().send(sender, Component.text("Core v" + plugin.api().version() + " | Paper " + plugin.getServer().getMinecraftVersion(), NamedTextColor.GRAY));
         plugin.messages().send(sender, Component.text("Players " + Bukkit.getOnlinePlayers().size() + "/" + Bukkit.getMaxPlayers()
                 + " | Cached profiles " + plugin.api().profiles().cached().size() + " | Memory " + used + "/" + max + " MB", NamedTextColor.AQUA));
@@ -64,7 +64,7 @@ public final class MiraCoreCommand implements CommandExecutor, TabCompleter {
 
     private boolean runTests(CommandSender sender) {
         DiagnosticReport report = plugin.api().runDiagnostics();
-        plugin.messages().send(sender, Component.text("MiraCore self-test: " + report.passedCount() + "/" + report.checks().size() + " passed", report.passed() ? NamedTextColor.GREEN : NamedTextColor.RED));
+        plugin.messages().send(sender, Component.text("ValkyriaCore self-test: " + report.passedCount() + "/" + report.checks().size() + " passed", report.passed() ? NamedTextColor.GREEN : NamedTextColor.RED));
         for (DiagnosticCheck check : report.checks()) {
             plugin.messages().send(sender, Component.text(check.passed() ? " ✔ " : " ✘ ", check.passed() ? NamedTextColor.GREEN : NamedTextColor.RED)
                     .append(Component.text(check.name(), NamedTextColor.WHITE))
@@ -75,14 +75,14 @@ public final class MiraCoreCommand implements CommandExecutor, TabCompleter {
 
     private boolean reload(CommandSender sender) {
         plugin.reloadCoreConfiguration();
-        plugin.api().audit().record("MiraCore", "RELOAD", sender instanceof org.bukkit.entity.Player p ? p.getUniqueId() : null, sender.getName(), "MiraCore", "Reloaded MiraCore configuration.");
-        plugin.messages().send(sender, Component.text("MiraCore configuration reloaded.", NamedTextColor.GREEN));
+        plugin.api().audit().record("ValkyriaCore", "RELOAD", sender instanceof org.bukkit.entity.Player p ? p.getUniqueId() : null, sender.getName(), "ValkyriaCore", "Reloaded ValkyriaCore configuration.");
+        plugin.messages().send(sender, Component.text("ValkyriaCore configuration reloaded.", NamedTextColor.GREEN));
         return true;
     }
 
     private boolean why(CommandSender sender, String[] args) {
         if (args.length < 3) {
-            plugin.messages().send(sender, Component.text("Usage: /miracore why <player> <permission>", NamedTextColor.RED));
+            plugin.messages().send(sender, Component.text("Usage: /valkyriacore why <player> <permission>", NamedTextColor.RED));
             return true;
         }
         OfflinePlayer offline = Bukkit.getOfflinePlayer(args[1]);
@@ -101,7 +101,7 @@ public final class MiraCoreCommand implements CommandExecutor, TabCompleter {
     private boolean audit(CommandSender sender, String[] args) {
         String query = args.length >= 2 ? String.join(" ", Arrays.copyOfRange(args, 1, args.length)) : null;
         List<AuditEntry> entries = query == null ? plugin.api().audit().recent(15) : plugin.api().audit().search(query, 15);
-        plugin.messages().send(sender, Component.text("Mira Audit" + (query == null ? "" : " search: " + query), NamedTextColor.LIGHT_PURPLE));
+        plugin.messages().send(sender, Component.text("Valkyria Audit" + (query == null ? "" : " search: " + query), NamedTextColor.LIGHT_PURPLE));
         if (entries.isEmpty()) plugin.messages().send(sender, Component.text("No matching entries.", NamedTextColor.GRAY));
         for (AuditEntry entry : entries) {
             plugin.messages().send(sender, Component.text(TIME.format(entry.time()) + " [" + entry.source() + "/" + entry.action() + "] ", NamedTextColor.DARK_GRAY)
@@ -112,7 +112,7 @@ public final class MiraCoreCommand implements CommandExecutor, TabCompleter {
 
     private boolean profiles(CommandSender sender) {
         List<PlayerProfile> profiles = plugin.api().profiles().cached().stream().sorted(Comparator.comparing(PlayerProfile::lastSeen).reversed()).limit(15).toList();
-        plugin.messages().send(sender, Component.text("Cached Mira player profiles: " + plugin.api().profiles().cached().size(), NamedTextColor.AQUA));
+        plugin.messages().send(sender, Component.text("Cached Valkyria player profiles: " + plugin.api().profiles().cached().size(), NamedTextColor.AQUA));
         for (PlayerProfile profile : profiles) {
             plugin.messages().send(sender, Component.text(" • " + profile.name() + " " + (profile.online() ? "ONLINE" : "last " + TIME.format(profile.lastSeen())), profile.online() ? NamedTextColor.GREEN : NamedTextColor.GRAY));
         }
@@ -177,7 +177,7 @@ public final class MiraCoreCommand implements CommandExecutor, TabCompleter {
             case "schedule" -> {
                 if (args.length < 3) {
                     plugin.messages().send(sender, Component.text(
-                            "Usage: /miracore maintenance schedule <delay> [duration] [reason...]", NamedTextColor.RED));
+                            "Usage: /valkyriacore maintenance schedule <delay> [duration] [reason...]", NamedTextColor.RED));
                     return true;
                 }
 
@@ -219,7 +219,7 @@ public final class MiraCoreCommand implements CommandExecutor, TabCompleter {
                 }
             }
             default -> plugin.messages().send(sender, Component.text(
-                    "Usage: /miracore maintenance <status|on [reason]|force [reason]|off|schedule <delay> [duration] [reason]|cancel>",
+                    "Usage: /valkyriacore maintenance <status|on [reason]|force [reason]|off|schedule <delay> [duration] [reason]|cancel>",
                     NamedTextColor.RED));
         }
         return true;
@@ -236,7 +236,7 @@ public final class MiraCoreCommand implements CommandExecutor, TabCompleter {
         if (sync) {
             boolean ok = bridge.sync(true);
             plugin.messages().send(sender, Component.text(
-                    ok ? "EssentialsX messages synchronized through MiraCore." : "EssentialsX message sync failed: " + bridge.status(),
+                    ok ? "EssentialsX messages synchronized through ValkyriaCore." : "EssentialsX message sync failed: " + bridge.status(),
                     ok ? NamedTextColor.GREEN : NamedTextColor.RED));
             return true;
         }
@@ -246,7 +246,7 @@ public final class MiraCoreCommand implements CommandExecutor, TabCompleter {
             plugin.messages().send(sender, Component.text("Managed file: " + bridge.managedFile().getFileName(), NamedTextColor.GRAY));
         }
         plugin.messages().send(sender, Component.text("Managed messages: " + bridge.managedMessages(), NamedTextColor.GRAY));
-        plugin.messages().send(sender, Component.text("Use /miracore essentials sync after editing the MiraCore message file.", NamedTextColor.DARK_GRAY));
+        plugin.messages().send(sender, Component.text("Use /valkyriacore essentials sync after editing the ValkyriaCore message file.", NamedTextColor.DARK_GRAY));
         return true;
     }
 
@@ -310,16 +310,16 @@ public final class MiraCoreCommand implements CommandExecutor, TabCompleter {
     }
 
     private boolean help(CommandSender sender) {
-        plugin.messages().send(sender, Component.text("/miracore status", NamedTextColor.AQUA).append(Component.text(" - Suite health dashboard", NamedTextColor.GRAY)));
-        plugin.messages().send(sender, Component.text("/miracore test", NamedTextColor.AQUA).append(Component.text(" - Run Core diagnostics", NamedTextColor.GRAY)));
-        plugin.messages().send(sender, Component.text("/miracore why <player> <permission>", NamedTextColor.AQUA).append(Component.text(" - Explain live permission result", NamedTextColor.GRAY)));
-        plugin.messages().send(sender, Component.text("/miracore audit [query]", NamedTextColor.AQUA).append(Component.text(" - Search global Mira audit log", NamedTextColor.GRAY)));
-        plugin.messages().send(sender, Component.text("/miracore profiles", NamedTextColor.AQUA).append(Component.text(" - Inspect shared profile cache", NamedTextColor.GRAY)));
-        plugin.messages().send(sender, Component.text("/miracore maintenance <status|on|force|off|schedule|cancel>", NamedTextColor.AQUA)
+        plugin.messages().send(sender, Component.text("/valkyriacore status", NamedTextColor.AQUA).append(Component.text(" - Suite health dashboard", NamedTextColor.GRAY)));
+        plugin.messages().send(sender, Component.text("/valkyriacore test", NamedTextColor.AQUA).append(Component.text(" - Run Core diagnostics", NamedTextColor.GRAY)));
+        plugin.messages().send(sender, Component.text("/valkyriacore why <player> <permission>", NamedTextColor.AQUA).append(Component.text(" - Explain live permission result", NamedTextColor.GRAY)));
+        plugin.messages().send(sender, Component.text("/valkyriacore audit [query]", NamedTextColor.AQUA).append(Component.text(" - Search global Mira audit log", NamedTextColor.GRAY)));
+        plugin.messages().send(sender, Component.text("/valkyriacore profiles", NamedTextColor.AQUA).append(Component.text(" - Inspect shared profile cache", NamedTextColor.GRAY)));
+        plugin.messages().send(sender, Component.text("/valkyriacore maintenance <status|on|force|off|schedule|cancel>", NamedTextColor.AQUA)
                 .append(Component.text(" - Maintenance countdown, gate and schedules", NamedTextColor.GRAY)));
-        plugin.messages().send(sender, Component.text("/miracore updates [refresh]", NamedTextColor.AQUA).append(Component.text(" - Report installed Mira modules against GitHub releases", NamedTextColor.GRAY)));
-        plugin.messages().send(sender, Component.text("/miracore essentials [sync]", NamedTextColor.AQUA).append(Component.text(" - Inspect/resync Mira-managed EssentialsX messages", NamedTextColor.GRAY)));
-        plugin.messages().send(sender, Component.text("/miracore reload", NamedTextColor.AQUA).append(Component.text(" - Reload Core config", NamedTextColor.GRAY)));
+        plugin.messages().send(sender, Component.text("/valkyriacore updates [refresh]", NamedTextColor.AQUA).append(Component.text(" - Report installed Mira modules against GitHub releases", NamedTextColor.GRAY)));
+        plugin.messages().send(sender, Component.text("/valkyriacore essentials [sync]", NamedTextColor.AQUA).append(Component.text(" - Inspect/resync Mira-managed EssentialsX messages", NamedTextColor.GRAY)));
+        plugin.messages().send(sender, Component.text("/valkyriacore reload", NamedTextColor.AQUA).append(Component.text(" - Reload Core config", NamedTextColor.GRAY)));
         return true;
     }
 

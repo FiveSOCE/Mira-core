@@ -95,9 +95,9 @@ public final class CoreStarterGuideService implements Listener, CommandExecutor 
 
     public void openGuides(Player player) {
         int rows = Math.max(1, Math.min(6, plugin.getConfig().getInt("guides.rows", 3)));
-        String title = plugin.getConfig().getString("guides.title", "&5&lMira Guides");
+        String title = plugin.getConfig().getString("guides.title", "&5&lValkyria Guides");
         Inventory inventory = Bukkit.createInventory(null, rows * 9,
-                LEGACY.deserialize(title == null ? "&5&lMira Guides" : title));
+                LEGACY.deserialize(title == null ? "&5&lValkyria Guides" : title));
         Map<Integer, String> slots = new HashMap<>();
 
         ConfigurationSection entries = plugin.getConfig().getConfigurationSection("guides.entries");
@@ -166,9 +166,9 @@ public final class CoreStarterGuideService implements Listener, CommandExecutor 
         if (!(book.getItemMeta() instanceof BookMeta meta)) return null;
 
         String name = section.getString("name", id);
-        String author = section.getString("author", "Mira");
+        String author = section.getString("author", "Valkyria");
         meta.title(LEGACY.deserialize(name == null ? id : name));
-        meta.author(LEGACY.deserialize(author == null ? "Mira" : author));
+        meta.author(LEGACY.deserialize(author == null ? "Valkyria" : author));
         meta.displayName(LEGACY.deserialize(name == null ? id : name));
 
         List<Component> lore = section.getStringList("lore").stream()

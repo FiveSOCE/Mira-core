@@ -10,7 +10,7 @@ ValkyriaCore is the shared infrastructure and server-presentation foundation for
 | **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaCore_1.21.11-26.3.jar` | [Download modern JAR](https://github.com/FiveSOCE/Valkyria-Core/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaCore_1.21.11-26.3.jar) |
 
 
-**Build status:** The modern 26.3 JAR has passed the configured GitHub Actions compilation checks and its release asset was downloaded and verified by the publication workflow. In-game testing remains outstanding; versions 1.19–1.21.10 are not verified.
+**Build status:** Modern build passed ([CI run 47096808668](https://github.com/FiveSOCE/Valkyria-Core/actions/runs/47096808668), source `1961bff`). Published JAR SHA-256: `dded5deba971e1450ad50b4ac4b01b06af3679f85c27e7faa615f3dc2910983d`. Live integration testing remains outstanding.
 
 **Installation:** Back up the plugin's data directory, remove older copies of this plugin and install only the JAR matching your server version. Never install both builds together.
 
@@ -216,3 +216,9 @@ Useful commands:
 | `/fix all` | configured repair permission | Repairs eligible damaged items with cooldown/cost enforcement. |
 
 Alias: `/mcore`
+
+## Seasons integration (modern build)
+
+Vault economy reset requires explicit account-scope confirmation; inventories, vanilla Enderchests and XP are cleared on next login for queued UUIDs. Permanent profiles and lifetime statistics retained. Core seasonal statistics only.
+
+Use only on a disposable staging server until full integration testing passes.

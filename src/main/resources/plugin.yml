@@ -6,7 +6,7 @@ main: com.valkyria.core.ValkyriaCorePlugin
 api-version: '1.21'
 authors: [FiveS]
 description: Shared infrastructure and API services for the Project Valkyria plugin ecosystem.
-softdepend: [Essentials, LuckPerms]
+softdepend: [Essentials, LuckPerms, Vault]
 
 commands:
   valkyriacore:

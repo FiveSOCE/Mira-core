@@ -331,3 +331,8 @@ item-cooldowns:
     enabled: true
     ticks: 6000 # 5 minutes
     bypass-permission: "miracore.cooldowns.bypass"
+
+# Seasonal reset policy; confirm Vault account scope before enabling economy resets.
+seasonal-reset:
+  starting-balance: 0
+  confirm-vault-player-scope: false

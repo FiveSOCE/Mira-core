@@ -37,11 +37,14 @@ public class MiraCorePlugin extends JavaPlugin {
     private CoreFixService fixService;
     private CorePlayerJoinService playerJoinService;
     private MiraCoreApiImpl api;
+    private com.valkyria.core.SeasonalPlayerReset seasonalReset;
 
     @Override
     public void onEnable() {
         ValkyriaDataMigration.migrate(this);
         saveDefaultConfig();
+        seasonalReset = new com.valkyria.core.SeasonalPlayerReset(this);
+        getServer().getPluginManager().registerEvents(seasonalReset, this);
 
         messageService = new CoreMessageService(this);
         serviceRegistry = new CoreServiceRegistry();
@@ -170,4 +173,6 @@ public class MiraCorePlugin extends JavaPlugin {
         if (essentialsPresentation != null) essentialsPresentation.sync(true);
         if (playerJoinService != null) playerJoinService.syncStartingGroupAccess();
     }
+    public void validateSeasonReset(String target,String season)throws Exception { seasonalReset.validate(target,season); }
+    public void resetSeasonData(String target,String season)throws Exception { seasonalReset.reset(target,season); }
 }
